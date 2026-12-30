@@ -1,0 +1,408 @@
+{
+  "input": "paginated local HTTP API",
+  "rows_by_source": {
+    "products": 5,
+    "orders": 11,
+    "shipments": 5
+  },
+  "engine": "SQLite (shared SELECT contracts)",
+  "scenarios": [
+    {
+      "batch": "initial",
+      "daily_sales": [
+        [
+          "2026-12-01",
+          1,
+          2,
+          3500,
+          0
+        ],
+        [
+          "2026-12-02",
+          1,
+          1,
+          1000,
+          0
+        ]
+      ],
+      "category_sales": [
+        [
+          "2026-12-01",
+          "accessory",
+          1,
+          1,
+          1500,
+          0
+        ],
+        [
+          "2026-12-01",
+          "apparel",
+          1,
+          1,
+          2000,
+          0
+        ],
+        [
+          "2026-12-02",
+          "accessory",
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "2026-12-02",
+          "apparel",
+          1,
+          1,
+          1000,
+          0
+        ]
+      ],
+      "order_lines": 4
+    },
+    {
+      "batch": "duplicate",
+      "daily_sales": [
+        [
+          "2026-12-01",
+          1,
+          2,
+          3500,
+          0
+        ],
+        [
+          "2026-12-02",
+          1,
+          1,
+          1000,
+          0
+        ]
+      ],
+      "category_sales": [
+        [
+          "2026-12-01",
+          "accessory",
+          1,
+          1,
+          1500,
+          0
+        ],
+        [
+          "2026-12-01",
+          "apparel",
+          1,
+          1,
+          2000,
+          0
+        ],
+        [
+          "2026-12-02",
+          "accessory",
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "2026-12-02",
+          "apparel",
+          1,
+          1,
+          1000,
+          0
+        ]
+      ],
+      "order_lines": 4
+    },
+    {
+      "batch": "late_order",
+      "daily_sales": [
+        [
+          "2026-12-01",
+          2,
+          3,
+          5000,
+          0
+        ],
+        [
+          "2026-12-02",
+          1,
+          1,
+          1000,
+          0
+        ]
+      ],
+      "category_sales": [
+        [
+          "2026-12-01",
+          "accessory",
+          2,
+          2,
+          3000,
+          0
+        ],
+        [
+          "2026-12-01",
+          "apparel",
+          1,
+          1,
+          2000,
+          0
+        ],
+        [
+          "2026-12-02",
+          "accessory",
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "2026-12-02",
+          "apparel",
+          1,
+          1,
+          1000,
+          0
+        ]
+      ],
+      "order_lines": 5
+    },
+    {
+      "batch": "correction",
+      "daily_sales": [
+        [
+          "2026-12-01",
+          2,
+          3,
+          5200,
+          2
+        ],
+        [
+          "2026-12-02",
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "category_sales": [
+        [
+          "2026-12-01",
+          "apparel",
+          2,
+          3,
+          5200,
+          2
+        ],
+        [
+          "2026-12-02",
+          "apparel",
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "order_lines": 5
+    },
+    {
+      "batch": "stale_replay",
+      "daily_sales": [
+        [
+          "2026-12-01",
+          2,
+          3,
+          5200,
+          2
+        ],
+        [
+          "2026-12-02",
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "category_sales": [
+        [
+          "2026-12-01",
+          "apparel",
+          2,
+          3,
+          5200,
+          2
+        ],
+        [
+          "2026-12-02",
+          "apparel",
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "order_lines": 5
+    },
+    {
+      "batch": "conflict",
+      "conflicts": 1,
+      "prior_mart_preserved": true
+    }
+  ],
+  "incremental_upsert": [
+    {
+      "batch": 1,
+      "effective_batch": 1,
+      "matches_expected": true,
+      "daily_sales": [
+        [
+          "2026-12-01",
+          1,
+          2,
+          3500,
+          0
+        ],
+        [
+          "2026-12-02",
+          1,
+          1,
+          1000,
+          0
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "effective_batch": 2,
+      "matches_expected": true,
+      "daily_sales": [
+        [
+          "2026-12-01",
+          1,
+          2,
+          3500,
+          0
+        ],
+        [
+          "2026-12-02",
+          1,
+          1,
+          1000,
+          0
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "effective_batch": 2,
+      "matches_expected": true,
+      "daily_sales": [
+        [
+          "2026-12-01",
+          1,
+          2,
+          3500,
+          0
+        ],
+        [
+          "2026-12-02",
+          1,
+          1,
+          1000,
+          0
+        ]
+      ]
+    },
+    {
+      "batch": 3,
+      "effective_batch": 3,
+      "matches_expected": true,
+      "daily_sales": [
+        [
+          "2026-12-01",
+          2,
+          3,
+          5000,
+          0
+        ],
+        [
+          "2026-12-02",
+          1,
+          1,
+          1000,
+          0
+        ]
+      ]
+    },
+    {
+      "batch": 4,
+      "effective_batch": 4,
+      "matches_expected": true,
+      "daily_sales": [
+        [
+          "2026-12-01",
+          2,
+          3,
+          5200,
+          2
+        ],
+        [
+          "2026-12-02",
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "batch": 5,
+      "effective_batch": 5,
+      "matches_expected": true,
+      "daily_sales": [
+        [
+          "2026-12-01",
+          2,
+          3,
+          5200,
+          2
+        ],
+        [
+          "2026-12-02",
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "effective_batch": 5,
+      "matches_expected": true,
+      "daily_sales": [
+        [
+          "2026-12-01",
+          2,
+          3,
+          5200,
+          2
+        ],
+        [
+          "2026-12-02",
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "batch": 6,
+      "rejected": true,
+      "prior_mart_preserved": true
+    }
+  ]
+}
